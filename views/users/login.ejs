@@ -1,0 +1,95 @@
+<%- include("../includes/navbar") %>
+
+<style>
+  .auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f7f8;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  }
+
+  .auth-card h4 {
+    font-weight: 600;
+  }
+
+  .form-control {
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+
+  .form-control:focus {
+    border-color: #10a37f;
+    box-shadow: none;
+  }
+
+  .btn-auth {
+    background: #10a37f;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+  }
+
+  .btn-auth:hover {
+    background: #0e8c6c;
+  }
+
+  body.dark-mode .auth-wrapper {
+    background: #111827;
+  }
+
+  body.dark-mode .auth-card {
+    background: rgba(31, 41, 55, 0.9);
+    color: white;
+  }
+
+  body.dark-mode .form-control {
+    background: #1f2937;
+    color: white;
+    border: 1px solid #374151;
+  }
+</style>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h4 class="mb-4 text-center">Welcome Back</h4>
+
+    <form method="POST" action="/login">
+      <input
+        type="text"
+        name="username"
+        class="form-control mb-3"
+        placeholder="Username"
+        required
+      />
+
+      <input
+        type="password"
+        name="password"
+        class="form-control mb-3"
+        placeholder="Password"
+        required
+      />
+
+      <button class="btn btn-auth w-100">Login</button>
+    </form>
+
+    <p class="text-center mt-4 small">
+      Don’t have an account?
+      <a href="/register" class="text-success fw-semibold">Register</a>
+    </p>
+  </div>
+</div>
+
+<%- include("../includes/footer") %>
